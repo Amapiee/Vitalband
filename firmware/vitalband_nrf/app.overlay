@@ -1,0 +1,20 @@
+/*
+ * VitalBand DeviceTree Overlay (Prototype placeholder)
+ *
+ * Pinout, SPI instances, Load Switch GPIO, M1 interface, and External Flash
+ * must be updated once schematic & board target are finalized.
+ */
+
+/ {
+    chosen {
+        /* Placeholder: configure console/storage partitions per final board */
+    };
+
+    aliases {
+        /* Example aliases to bind once pins are finalized:
+         * m2-en = &m2_load_switch;
+         * vb-btn = &button0;
+         * vb-led = &led0;
+         */
+    };
+};

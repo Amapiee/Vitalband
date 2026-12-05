@@ -1,0 +1,22 @@
+# Build & IDE artifacts
+build/
+hardware
+firmware/vitalband_nrf/build*/
+*.o
+*.exe
+*.out
+*.elf
+*.hex
+*.bin
+*.map
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp

@@ -1,0 +1,12 @@
+{
+  "note": "Placeholder example only; replace with actual measurements from prototype.",
+  "battery_capacity_mah": 180.0,
+  "usable_capacity_eta": 0.85,
+  "states": [
+    { "name": "SLEEP", "current_ma": 0.015, "duty_cycle_percent": 70.0 },
+    { "name": "READY", "current_ma": 0.40, "duty_cycle_percent": 10.0 },
+    { "name": "MEASUREMENT", "current_ma": 2.50, "duty_cycle_percent": 15.0 },
+    { "name": "REST", "current_ma": 0.60, "duty_cycle_percent": 3.0 },
+    { "name": "TRANSFER", "current_ma": 5.50, "duty_cycle_percent": 2.0 }
+  ]
+}
