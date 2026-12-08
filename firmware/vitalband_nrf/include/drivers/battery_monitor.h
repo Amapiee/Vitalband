@@ -1,7 +1,7 @@
 #ifndef BATTERY_MONITOR_H
 #define BATTERY_MONITOR_H
 
-#include "app/vitalband_types.h"
+#include "../app/vitalband_types.h"
 
 #ifdef __cplusplus
 extern "C" {

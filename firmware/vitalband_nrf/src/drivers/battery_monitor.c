@@ -1,6 +1,7 @@
 #include "../../include/drivers/battery_monitor.h"
 #include <stddef.h>
 
+// Test
 static vb_power_status_t g_mock_status = {
     .battery_millivolt = 3900u,
     .battery_percent = 80,

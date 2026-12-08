@@ -1,5 +1,6 @@
 #include "app/app_fsm.h"
 
+// Trang thai nguon - su kien - trang thai dich
 typedef struct {
     vb_state_t from;
     vb_event_type_t event;
@@ -7,6 +8,7 @@ typedef struct {
 } vb_fsm_transition_t;
 
 /* Transition table aligned directly with VitalBand_README.md Section 4 */
+// vitalband finite state machine transition table
 static const vb_fsm_transition_t g_transitions[] = {
     { VB_STATE_SHIP,        VB_EVT_ACTIVATE_DEVICE,      VB_STATE_SLEEP },
 
@@ -35,22 +37,27 @@ static const vb_fsm_transition_t g_transitions[] = {
 
     { VB_STATE_LOW_BATTERY, VB_EVT_DATA_SAVED_SAFE,      VB_STATE_SLEEP },
     { VB_STATE_LOW_BATTERY, VB_EVT_POWER_RECOVERED,      VB_STATE_READY },
+    {VB_STATE_LOW_BATTERY,  VB_EVT_CRITICAL_FAULT,       VB_STATE_FAULT },
 
     { VB_STATE_FAULT,       VB_EVT_FAULT_RECOVERED,      VB_STATE_SLEEP }
 };
 
+// Trang thai hien tai cua FSM
 static vb_state_t g_current_state = VB_STATE_SHIP;
 
+// Reset FSM ve trang thai khoi tao
 void app_fsm_init(void)
 {
     g_current_state = VB_STATE_SHIP;
 }
 
+// Ham read-only lay trang thai hien tai cua FSM
 vb_state_t app_fsm_get_state(void)
 {
     return g_current_state;
 }
 
+// Ham set trang thai hien tai cua FSM
 int app_fsm_set_state(vb_state_t state)
 {
     if (state < VB_STATE_SHIP || state >= VB_STATE_COUNT) {
@@ -60,6 +67,7 @@ int app_fsm_set_state(vb_state_t state)
     return VB_OK;
 }
 
+// Ham xu ly su kien cua FSM, tra ve trang thai moi neu co
 int app_fsm_process_event(vb_event_type_t evt_type, vb_state_t *new_state)
 {
     size_t count = sizeof(g_transitions) / sizeof(g_transitions[0]);

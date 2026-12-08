@@ -1,5 +1,11 @@
 #include "utils/vb_utils.h"
 
+/**
+ * Tính CRC16-CCITT (poly 0x1021, init 0xFFFF, không reflect in/out).
+ * Dùng để kiểm tra toàn vẹn frame (ví dụ frame M1) trước khi gửi/nhận.
+ * Trả về 0xFFFF nếu data == NULL (coi như "chưa có dữ liệu để tính").
+ */
+
 uint16_t vb_crc16_ccitt(const uint8_t *data, size_t len)
 {
     uint16_t crc = 0xFFFFu;

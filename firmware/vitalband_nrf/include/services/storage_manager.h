@@ -1,7 +1,7 @@
 #ifndef STORAGE_MANAGER_H
 #define STORAGE_MANAGER_H
 
-#include "app/vitalband_types.h"
+#include "../app/vitalband_types.h"
 
 #ifdef __cplusplus
 extern "C" {

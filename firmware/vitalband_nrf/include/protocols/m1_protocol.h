@@ -1,7 +1,7 @@
 #ifndef M1_PROTOCOL_H
 #define M1_PROTOCOL_H
 
-#include "app/vitalband_types.h"
+#include "../app/vitalband_types.h"
 
 #ifdef __cplusplus
 extern "C" {

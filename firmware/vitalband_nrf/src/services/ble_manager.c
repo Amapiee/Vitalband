@@ -3,14 +3,17 @@
 #include "protocols/phone_protocol.h"
 #include <stddef.h>
 
-static ble_tx_fn_t g_tx_cb = NULL;
-static void *g_tx_ctx = NULL;
-static bool g_connected = false;
-static bool g_transfer_active = false;
-static uint8_t g_max_retries = 3u;
-static uint8_t g_session_retries = 0u;
-static vb_storage_cursor_t g_cursor = { .next_sequence = 0u };
+// tx = transmit, cb = callback, ctx = context, fn = function, t = type, err = error, seq = sequence
 
+static ble_tx_fn_t g_tx_cb = NULL;  // Callback function to send data over BLE
+static void *g_tx_ctx = NULL;       // Context pointer for the BLE send callback
+static bool g_connected = false;    // Kiem tra dang co ket noi BLE khong
+static bool g_transfer_active = false;  // Kiem tra phien transfer
+static uint8_t g_max_retries = 3u;      // Kiem tra so lan retry toi da cho moi phien transfer
+static uint8_t g_session_retries = 0u;  // So lan retry hein tai
+static vb_storage_cursor_t g_cursor = { .next_sequence = 0u };  // Con tro duyet storage
+
+// Ham khoi tao BLE manager, dat so lan retry toi da cho moi phien transfer
 int ble_manager_init(uint8_t max_retries_per_session)
 {
     g_max_retries = (max_retries_per_session > 0u) ? max_retries_per_session : 1u;
@@ -21,12 +24,14 @@ int ble_manager_init(uint8_t max_retries_per_session)
     return VB_OK;
 }
 
+// Ham setter 
 void ble_manager_set_tx_callback(ble_tx_fn_t cb, void *ctx)
 {
     g_tx_cb = cb;
     g_tx_ctx = ctx;
 }
 
+// Ham callback khi ket noi BLE thay doi trang thai
 void ble_manager_on_connection_changed(bool connected)
 {
     g_connected = connected;
@@ -41,8 +46,10 @@ bool ble_manager_is_connected(void)
     return g_connected;
 }
 
+// Ham callback khi ket noi BLE 
 int ble_manager_start_transfer(void)
 {
+    // Mo phien moi: reset retry, cursor va bat co active
     g_session_retries = 0u;
     g_cursor.next_sequence = 0u;
     g_transfer_active = true;
@@ -55,8 +62,10 @@ void ble_manager_stop_transfer(void)
     g_cursor.next_sequence = 0u;
 }
 
+// Ham gui du lieuqua BLE, lay du lieu tu storage va gui den phone
 int ble_manager_send_pending_records(void)
 {
+    // Ham guard daua vao: kiem tra co ket noi BLE va co callback gui du lieu khong
     if (!g_transfer_active || !g_connected || g_tx_cb == NULL) {
         return VB_ERR_INVALID_STATE;
     }
@@ -65,6 +74,7 @@ int ble_manager_send_pending_records(void)
     uint8_t tx_buf[80];
     int get_err = VB_OK;
 
+    // Vong lap chinh: lay du lieu tu storage va gui den phone
     while ((get_err = storage_manager_get_next_pending(&g_cursor, &record)) == VB_OK) {
         size_t tx_len = 0u;
         int err = phone_protocol_encode_record(&record, tx_buf, sizeof(tx_buf), &tx_len);
@@ -87,6 +97,7 @@ int ble_manager_send_pending_records(void)
     return (get_err == VB_ERR_EMPTY) ? VB_OK : get_err;
 }
 
+// Decode frame thanh type + ack, neu la ack thi mark acked, neu la sync req thi start transfer
 int ble_manager_on_rx_packet(const uint8_t *data, size_t len)
 {
     phone_msg_type_t type;
